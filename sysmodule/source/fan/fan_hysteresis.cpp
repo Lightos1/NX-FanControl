@@ -25,6 +25,7 @@ float UpdateFanHysteresis(FanHysteresisState *state, float tempC) {
 
     if (std::fabs(tempC - state->lastTempC) >= state->margin) {
         state->lastLevel = InterpolateFanLevel(state->tbl, state->count, tempC);
+        state->lastTempC = tempC;
     }
 
     return state->lastLevel;
